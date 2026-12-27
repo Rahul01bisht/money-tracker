@@ -23,7 +23,7 @@ public class UserHistory{
   UserService userService;
   
 
-  public MessageResponceDTO addMoney(UserAddMoneyDTO dto){
+  public MessageResponseDTO addMoney(UserAddMoneyDTO dto){
     if(!userService.isUserExist(dto.getUserId())){
       throw new ResourceNotFoundException("user Not Found");
     }
@@ -47,7 +47,7 @@ public class UserHistory{
     
   }
 
-  public MessageResponceDTO addExpence(UserAddExpenseDTO dto){
+  public MessageResponseDTO addExpence(UserAddExpenseDTO dto){
     if(!userService.isUserExist(dto.getUserId())){
       throw new ResourceNotFoundException("user Not Found");
     }
@@ -72,7 +72,7 @@ public class UserHistory{
   }
 
 
-  public MessageResponceDTO addExpence(UserAddExpenseDTO dto){
+  public MessageResponseDTO addExpence(UserAddExpenseDTO dto){
     if(!userService.isUserExist(dto.getUserId())){
       throw new ResourceNotFoundException("user Not Found");
     }
