@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Money Tracker API
 
 Spring Boot 3.3.5 + Java 17 + MySQL. Uses `BigDecimal` for money, DTO validation, service/repository layers, BCrypt password hashing, transactional balance updates, and a database row lock to reduce concurrent-update race conditions.
@@ -46,7 +45,7 @@ Creates user and a zero opening balance. Password is BCrypt hashed.
 ```json
 {"email":"rahul@example.com","password":"password123"}
 ```
-Returns user information. **This starter currently does not issue a JWT or protect user-specific endpoints.** Security config permits requests for local learning/testing. Before real deployment, implement JWT/session authentication and derive the user ID from the authenticated principal rather than trusting `userId` supplied by a client.
+Returns user information; a wrong email or password returns HTTP 401. Registering an email that already exists returns HTTP 409. **This starter currently does not issue a JWT or protect user-specific endpoints.** Security config permits requests for local learning/testing. Before real deployment, implement JWT/session authentication and derive the user ID from the authenticated principal rather than trusting `userId` supplied by a client.
 
 ### Add income
 `POST /api/income`
@@ -85,8 +84,3 @@ Expense: `FOOD, TRAVEL, SHOPPING, RENT, BILLS, ELECTRICITY, EDUCATION, HEALTH, E
 - Do not use `double` for currency.
 - Balance update and transaction insert happen in one database transaction: if saving the transaction fails, the balance update rolls back.
 - This is a learning starter, not a production-ready financial service. Add JWT authorization, ownership checks, rate limiting, audit logging, database migrations, and integration tests before deployment.
-=======
-# money-tracker
-
-Initial repository setup for Zip2Git.
->>>>>>> bf9dfdea39ade2348334fb34cbf3414b3ad307e7

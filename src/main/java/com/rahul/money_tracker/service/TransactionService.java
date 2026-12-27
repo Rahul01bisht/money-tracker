@@ -33,5 +33,5 @@ public class TransactionService {
   return history.save(h);
  }
  @Transactional(readOnly=true)
- public List<History> getHistory(Long userId){users.requireActiveUser(userId);return history.findAllByUserIdOrderByTimeDesc(userId);}
+ public List<History> getHistory(Long userId){users.requireActiveUser(userId);return history.findAllByUserIdOrderByTimeDescIdDesc(userId);}
 }

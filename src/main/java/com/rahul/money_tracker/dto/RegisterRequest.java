@@ -1,3 +1,3 @@
 package com.rahul.money_tracker.dto;
 import jakarta.validation.constraints.*;
-public record RegisterRequest(@NotBlank String name,@NotBlank @Email String email,@NotBlank @Size(min=8) String password) {}
+public record RegisterRequest(@NotBlank String name,@NotBlank @Email String email,@NotBlank @Size(min=8,max=72) String password) {}

@@ -8,6 +8,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 @Service
 public class UserBalanceService {
+ // Largest value that fits the balance column (precision 19, scale 2).
+ private static final BigDecimal MAX_BALANCE=new BigDecimal("99999999999999999.99");
  private final BalanceRepository balances;
  public UserBalanceService(BalanceRepository balances){this.balances=balances;}
  @Transactional
@@ -25,7 +27,11 @@ public class UserBalanceService {
  public BigDecimal changeBalance(Long userId,BigDecimal amount,boolean income){
   Balance b=balances.findByUserIdForUpdate(userId).orElseThrow(()->new ResourceNotFoundException("Balance not found for user "+userId));
   BigDecimal current=b.getBalance();
-  if(income){ b.setBalance(current.add(amount)); }
+  if(income){
+   BigDecimal total=current.add(amount);
+   if(total.compareTo(MAX_BALANCE)>0) throw new BadRequestException("Balance limit exceeded");
+   b.setBalance(total);
+  }
   else {
    if(current.compareTo(amount)<0) throw new BadRequestException("Insufficient balance");
    b.setBalance(current.subtract(amount));
